@@ -1,0 +1,10 @@
+<resources>
+    <dimen name="margin_outer">14dp</dimen>
+    <dimen name="side">17dp</dimen>
+    <dimen name="top">22dp</dimen>
+    <dimen name="heading_gap">14dp</dimen>
+    <dimen name="grid_gap">10dp</dimen>
+    <dimen name="row_gap">24dp</dimen>
+    <dimen name="legend_gap">23dp</dimen>
+    <dimen name="bottom">20dp</dimen>
+</resources>

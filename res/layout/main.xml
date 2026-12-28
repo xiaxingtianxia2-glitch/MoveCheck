@@ -1,0 +1,74 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true" android:fillViewport="true"
+    android:scrollbars="none" android:overScrollMode="ifContentScrolls">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center"
+        android:padding="@dimen/margin_outer">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/panel"
+            android:paddingLeft="@dimen/side" android:paddingRight="@dimen/side"
+            android:paddingTop="@dimen/top" android:paddingBottom="@dimen/bottom">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="运动打卡" android:textColor="@color/title" android:textSize="22sp"
+                        android:maxLines="1" android:autoSizeTextType="uniform"
+                        android:autoSizeMinTextSize="12dp" android:autoSizeMaxTextSize="22sp"
+                        android:textStyle="bold" android:gravity="center_vertical"
+                        android:includeFontPadding="false" android:drawableLeft="@drawable/calendar"
+                        android:drawablePadding="9dp" />
+                    <TextView android:id="@+id/date" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                        android:maxLines="1" android:autoSizeTextType="uniform"
+                        android:autoSizeMinTextSize="7dp" android:autoSizeMaxTextSize="13sp"
+                        android:includeFontPadding="false" android:textColor="@color/muted"
+                        android:textSize="13sp" />
+                </LinearLayout>
+                <Button android:id="@+id/check" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:minHeight="48dp"
+                    android:maxWidth="135dp" android:maxLines="1" android:autoSizeTextType="uniform"
+                    android:autoSizeMinTextSize="9dp" android:autoSizeMaxTextSize="15sp"
+                    android:paddingLeft="14dp" android:paddingRight="14dp" android:paddingTop="8dp"
+                    android:paddingBottom="8dp" android:layout_marginLeft="6dp"
+                    android:background="@drawable/check_button" android:stateListAnimator="@null"
+                    android:drawableLeft="@drawable/tick" android:drawablePadding="7dp"
+                    android:textStyle="bold" android:textSize="15sp" android:textAllCaps="false"
+                    android:accessibilityLiveRegion="polite" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/heading_gap" android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <ImageButton android:id="@+id/previous" style="@style/Arrow"
+                    android:layout_marginLeft="-14dp" android:contentDescription="上一年" />
+                <TextView android:id="@+id/year" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:textSize="17sp" android:gravity="center" android:textStyle="bold"
+                    android:textColor="@color/title" android:accessibilityLiveRegion="polite" />
+                <ImageButton android:id="@+id/next" style="@style/Arrow" android:rotation="180"
+                    android:layout_marginRight="-14dp" android:contentDescription="下一年" />
+            </LinearLayout>
+
+            <local.movecheck.calendar.YearView android:id="@+id/grid"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/grid_gap" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:layout_marginTop="@dimen/legend_gap" android:background="@color/line" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginTop="@dimen/bottom">
+                <local.movecheck.calendar.LegendView android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="24dp"
+                    android:importantForAccessibility="no" />
+                <TextView android:id="@+id/count" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:textSize="13sp"
+                    android:textColor="@color/muted" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
